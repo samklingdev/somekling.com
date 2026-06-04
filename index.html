@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>somekling — Systems Architecture & Omnichannel Integrations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        steel: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        },
+                        accent: {
+                            blue: '#2563eb', // Precise Cobalt Blue
+                            darkBlue: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar matching steel aesthetic */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+    </style>
+</head>
+<body class="bg-[#09090b] text-[#e4e4e7] font-sans antialiased overflow-x-hidden selection:bg-accent-blue/30 selection:text-white">
+
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#09090b]/80 backdrop-blur-md border-b border-zinc-900 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-2.5 group">
+                <span class="text-lg font-medium tracking-tight text-white">
+                    some<span class="text-zinc-400 group-hover:text-white transition-colors duration-300">kling</span>
+                </span>
+                <span class="text-[10px] uppercase tracking-widest font-mono text-zinc-600 border border-zinc-800 px-1.5 py-0.5 rounded">Consulting</span>
+            </a>
+
+            <!-- Desktop Nav Links (Cleaned from interactive elements) -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#capabilities" class="text-xs tracking-wide font-medium text-zinc-400 hover:text-white transition-colors">Capabilities</a>
+                <a href="#provenance" class="text-xs tracking-wide font-medium text-zinc-400 hover:text-white transition-colors">Provenance</a>
+                <a href="#contact" class="px-3.5 py-1.5 rounded-full border border-zinc-800 text-xs font-medium text-white hover:bg-zinc-900 hover:border-zinc-700 transition-all">Get in touch</a>
+            </nav>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-zinc-400 hover:text-white focus:outline-none" aria-label="Toggle Menu">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path id="hamburger-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+                    <path id="close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Container -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-6 bg-[#09090b] border-b border-zinc-900 space-y-3">
+            <a href="#capabilities" class="block py-2 text-xs tracking-wide text-zinc-400 hover:text-white transition-all">Capabilities</a>
+            <a href="#provenance" class="block py-2 text-xs tracking-wide text-zinc-400 hover:text-white transition-all">Provenance</a>
+            <a href="#contact" class="block py-2.5 text-center rounded-lg border border-zinc-800 text-xs font-medium text-white hover:bg-zinc-900 transition-all">Get in touch</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-24 md:pt-48 md:pb-36 overflow-hidden">
+        <!-- Subtle linear layout lines -->
+        <div class="absolute inset-0 flex justify-between pointer-events-none max-w-6xl mx-auto px-6 opacity-5">
+            <div class="w-[1px] bg-white h-full"></div>
+            <div class="w-[1px] bg-white h-full hidden md:block"></div>
+            <div class="w-[1px] bg-white h-full"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="max-w-3xl space-y-10">
+                <!-- Understated tag -->
+                <div class="inline-flex items-center space-x-2 text-zinc-500 text-xs font-mono uppercase tracking-widest">
+                    <span>Systems Architecture</span>
+                    <span>/</span>
+                    <span>CX Strategy</span>
+                </div>
+
+                <!-- Titanium-style clean heading -->
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-zinc-100 leading-[1.05]">
+                    We construct <br class="hidden sm:inline" />
+                    <span class="text-white font-medium">uncompromising integrations</span> <br />
+                    for enterprise platforms.
+                </h1>
+
+                <!-- Crisp, high-contrast description -->
+                <p class="text-base sm:text-lg text-zinc-400 font-light max-w-xl leading-relaxed">
+                    Custom Genesys Cloud applications, robust Zendesk configurations, lightweight Google Apps Script integrations, and modular e-commerce engines. Architectural precision with zero unnecessary overhead.
+                </p>
+
+                <!-- Action links -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4">
+                    <a href="#contact" class="px-6 py-3 rounded-md bg-white text-[#09090b] text-xs font-semibold hover:bg-zinc-200 transition-all text-center">
+                        Contact me
+                    </a>
+                    <a href="#capabilities" class="px-6 py-3 rounded-md border border-zinc-800 text-zinc-300 text-xs font-semibold hover:border-zinc-700 hover:text-white transition-all text-center">
+                        Explore Capabilities
+                    </a>
+                </div>
+
+                <!-- Minimal Ecosystem Tags -->
+                <div class="pt-8 border-t border-zinc-900 space-y-3">
+                    <p class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Core Integrations & Platforms</p>
+                    <div class="flex flex-wrap gap-x-6 gap-y-3 text-xs text-zinc-400">
+                        <span class="flex items-center space-x-1.5"><span class="w-1.5 h-1.5 rounded-full bg-zinc-600"></span> <span>Genesys AppFoundry Widgets</span></span>
+                        <span class="flex items-center space-x-1.5"><span class="w-1.5 h-1.5 rounded-full bg-zinc-600"></span> <span>Zendesk Marketplace Integration</span></span>
+                        <span class="flex items-center space-x-1.5"><span class="w-1.5 h-1.5 rounded-full bg-zinc-600"></span> <span>Google Workspace Ecosystems</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities / Services Section -->
+    <section id="capabilities" class="py-24 bg-[#0d0d10] border-y border-zinc-900 relative">
+        <div class="max-w-6xl mx-auto px-6">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16 items-baseline">
+                <div class="lg:col-span-4">
+                    <h2 class="text-xs uppercase tracking-widest font-mono text-zinc-500">Capabilities</h2>
+                </div>
+                <div class="lg:col-span-8 space-y-4">
+                    <p class="text-2xl sm:text-3xl font-light text-white tracking-tight">Systems designed for high reliability and scale.</p>
+                    <p class="text-zinc-400 font-light text-sm sm:text-base max-w-xl leading-relaxed">
+                        We build high-performance workplace widgets, automated logic pipelines, and clean customer storefront integrations that seamlessly sync operations.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Monochromatic grid with high clarity, updated with realistic capabilities -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0.5 bg-zinc-900 border border-zinc-900 overflow-hidden rounded-lg">
+                
+                <!-- Service 1: Genesys -->
+                <div class="bg-[#121215] p-8 space-y-6 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <span class="text-xs font-mono text-zinc-500">GENESYS CLOUD</span>
+                        <h3 class="text-lg font-medium text-white">Platform Consulting</h3>
+                        <p class="text-zinc-400 text-xs font-light leading-relaxed">
+                            Bespoke interaction routing architecture, complex Architect call/chat flows, optimized Data Actions, and webhook triggers designed to safely scale interaction volume.
+                        </p>
+                    </div>
+                    <div class="text-[11px] font-mono text-zinc-600">Architect / Data Actions / Webhooks</div>
+                </div>
+
+                <!-- Service 2: Zendesk CX -->
+                <div class="bg-[#121215] p-8 space-y-6 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <span class="text-xs font-mono text-zinc-500">ZENDESK CX</span>
+                        <h3 class="text-lg font-medium text-white">Optimized Workflows</h3>
+                        <p class="text-zinc-400 text-xs font-light leading-relaxed">
+                            Complete ticket routing structural optimization, trigger audits, advanced automation design, and Guide custom UI development for a clean ticketing pipeline.
+                        </p>
+                    </div>
+                    <div class="text-[11px] font-mono text-zinc-600">Triggers / Automations / Routing</div>
+                </div>
+
+                <!-- Service 3: Custom Apps & Marketplace -->
+                <div class="bg-[#121215] p-8 space-y-6 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <span class="text-xs font-mono text-zinc-500">APP WIDGETS</span>
+                        <h3 class="text-lg font-medium text-white">Sidebar Widgets</h3>
+                        <p class="text-zinc-400 text-xs font-light leading-relaxed">
+                            Custom workspace widgets designed for both Genesys AppFoundry and Zendesk App Marketplace. Embed legacy internal data models directly where your agents need them.
+                        </p>
+                    </div>
+                    <div class="text-[11px] font-mono text-zinc-600">AppFoundry / Zendesk Apps / SDKs</div>
+                </div>
+
+                <!-- Service 4: Platform-Agnostic E-Commerce -->
+                <div class="bg-[#121215] p-8 space-y-6 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <span class="text-xs font-mono text-zinc-500">E-COMMERCE</span>
+                        <h3 class="text-lg font-medium text-white">Platform Solutions</h3>
+                        <p class="text-zinc-400 text-xs font-light leading-relaxed">
+                            Clean, lightweight digital store setups. Expert optimization and custom logic mapping for Shopify, BigCommerce, or robust WooCommerce and WordPress instances.
+                        </p>
+                    </div>
+                    <div class="text-[11px] font-mono text-zinc-600">Shopify / BigCommerce / WooCommerce</div>
+                </div>
+
+                <!-- Service 5: Google Apps Script -->
+                <div class="bg-[#121215] p-8 space-y-6 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <span class="text-xs font-mono text-zinc-500">GOOGLE APPS SCRIPT</span>
+                        <h3 class="text-lg font-medium text-white">Lightweight Automation</h3>
+                        <p class="text-zinc-400 text-xs font-light leading-relaxed">
+                            Cost-effective data synchronizations, background triggers, custom Google Sheets macro-apps, and instant API reporting pipelines using serverless script infrastructure.
+                        </p>
+                    </div>
+                    <div class="text-[11px] font-mono text-zinc-600">Apps Script / Sheets / Workspace APIs</div>
+                </div>
+
+                <!-- Service 6: Solutions Engineering -->
+                <div class="bg-[#121215] p-8 space-y-6 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <span class="text-xs font-mono text-zinc-500">SOLUTIONS ENGINEERING</span>
+                        <h3 class="text-lg font-medium text-white">Internal Tool Optimization</h3>
+                        <p class="text-zinc-400 text-xs font-light leading-relaxed">
+                            Workflow analysis of legacy operational processes. Translating complex business goals into clean technical design specifications and custom support workflows.
+                        </p>
+                    </div>
+                    <div class="text-[11px] font-mono text-zinc-600">Workflow Maps / Tech Specs / Optimization</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Provenance / Founder Section -->
+    <section id="provenance" class="py-24 relative overflow-hidden bg-[#0d0d10] border-t border-zinc-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="border border-zinc-900 bg-[#0c0c0e] rounded-xl p-8 sm:p-12 lg:p-16 relative">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    
+                    <!-- Text Side -->
+                    <div class="lg:col-span-8 space-y-8">
+                        <span class="text-xs uppercase tracking-widest font-mono text-zinc-500">Provenance</span>
+                        
+                        <h2 class="text-3xl sm:text-4xl font-light tracking-tight text-white leading-tight">
+                            Led by actual enterprise credentials.
+                        </h2>
+                        
+                        <div class="space-y-6 text-zinc-400 font-light text-sm sm:text-base leading-relaxed">
+                            <p>
+                                I am <span class="text-white font-medium">Kling</span>, founder of <span class="text-white">somekling</span>. Alongside my independent consulting work, I actively direct systems architecture and lead a high-performing team of solution engineers and system owners for one of the largest online travel agencies in the world.
+                            </p>
+                            <p>
+                                My primary responsibility involves managing, engineering, and safeguarding a critical digital ecosystem consisting of Zendesk, Genesys Cloud, and numerous proprietary internal tools handling millions of customer touches globally.
+                            </p>
+                            <p>
+                                This is not theoretical consulting. Your platform architecture is designed and analyzed through the lens of strict uptime, safety parameters, and enterprise-grade resilience.
+                            </p>
+                        </div>
+
+                        <!-- Highlights -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-zinc-900">
+                            <div class="flex items-start space-x-3 text-zinc-300">
+                                <span class="text-accent-blue font-medium mt-0.5">•</span>
+                                <span class="text-xs font-light leading-relaxed">Direct founder engagement. No sales agents or mid-level buffers.</span>
+                            </div>
+                            <div class="flex items-start space-x-3 text-zinc-300">
+                                <span class="text-accent-blue font-medium mt-0.5">•</span>
+                                <span class="text-xs font-light leading-relaxed">Decades of combined architecture mapping experience.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Monochromatic Stat Panels (Brushed Slate Look) -->
+                    <div class="lg:col-span-4 w-full space-y-3">
+                        <div class="bg-[#121215] border border-zinc-900 rounded-lg p-6">
+                            <span class="text-[10px] uppercase font-mono tracking-widest text-zinc-500 block mb-1">Scale Under Management</span>
+                            <span class="text-2xl font-light text-white tracking-tight">Enterprise Portfolio</span>
+                            <span class="text-xs text-zinc-400 block mt-1">Multi-million interaction systems.</span>
+                        </div>
+                        <div class="bg-[#121215] border border-zinc-900 rounded-lg p-6">
+                            <span class="text-[10px] uppercase font-mono tracking-widest text-zinc-500 block mb-1">Architecture Standard</span>
+                            <span class="text-2xl font-light text-white tracking-tight">Clean Codebases</span>
+                            <span class="text-xs text-zinc-400 block mt-1">Sparsely engineered, custom structures designed for longevity without unnecessary dependency overhead.</span>
+                        </div>
+                        <div class="bg-[#121215] border border-zinc-900 rounded-lg p-6">
+                            <span class="text-[10px] uppercase font-mono tracking-widest text-zinc-500 block mb-1">Consulting Model</span>
+                            <span class="text-2xl font-light text-white tracking-tight">Direct Architect Access</span>
+                            <span class="text-xs text-zinc-400 block mt-1">You work directly with the systems architect. Absolute technical alignment without agency middle managers.</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-[#0d0d10] border-t border-zinc-900 relative">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <div class="max-w-3xl mx-auto space-y-8 py-12">
+                <span class="text-xs uppercase tracking-widest font-mono text-zinc-500">Contact</span>
+                
+                <h2 class="text-4xl sm:text-5xl font-light tracking-tight text-white leading-tight">
+                    Let's build something <span class="font-medium text-white">resilient</span>.
+                </h2>
+                
+                <p class="text-base text-zinc-400 font-light max-w-xl mx-auto leading-relaxed">
+                    To maintain strict focus and delivery standards, somekling accepts a selective portfolio of projects each quarter. Get in touch directly to discuss your integration objectives or schedule an architectural review.
+                </p>
+
+                <!-- High-contrast Elegant Mailto Link -->
+                <div class="pt-6">
+                    <a href="mailto:hello@somekling.com" class="inline-block group">
+                        <span class="block text-2xl sm:text-4xl font-light tracking-tight text-white group-hover:text-zinc-300 transition-colors duration-300 border-b border-zinc-800 group-hover:border-white pb-2">
+                            hello@somekling.com
+                        </span>
+                    </a>
+                </div>
+
+                <div class="text-xs text-zinc-500 font-mono pt-4">
+                    Response within 24 business hours.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#09090b] border-t border-zinc-900 py-12 relative">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="space-y-1 text-center sm:text-left">
+                <p class="text-xs font-medium text-white">somekling</p>
+                <p class="text-[10px] text-zinc-600 font-mono">Premium Integrations & Platform Architectures. Built safely.</p>
+            </div>
+
+            <div class="space-y-2 text-center sm:text-right">
+                <p class="text-[10px] text-zinc-500 font-mono">&copy; <span id="current-year">2026</span> somekling. All rights reserved.</p>
+                <div class="flex items-center justify-center sm:justify-end space-x-4 text-[10px] font-mono text-zinc-500">
+                    <a href="#capabilities" class="hover:text-white transition-colors">Capabilities</a>
+                    <span>·</span>
+                    <a href="#provenance" class="hover:text-white transition-colors">Provenance</a>
+                    <span>·</span>
+                    <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts section -->
+    <script>
+        // Set dynamic year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggling
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburgerIcon = document.getElementById('hamburger-icon');
+        const closeIcon = document.getElementById('close-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                hamburgerIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+                hamburgerIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        });
+
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                hamburgerIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
